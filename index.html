@@ -13,6 +13,22 @@
       min-height: 100vh;
       overflow-x: hidden;
     }
+    section[id] {
+      scroll-margin-top: 4rem;
+    }
+    #typo {
+      border-right: 2px solid currentColor;
+      padding-right: 0.15em;
+      animation: typing-cursor 750ms steps(1) infinite;
+    }
+    @keyframes typing-cursor {
+      50% { border-color: transparent; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #typo {
+        animation: none;
+      }
+    }
     canvas {
       position: fixed;
       top: 0;
@@ -63,7 +79,7 @@
 <body>
    <canvas id="stars"></canvas>
    <div id="cursor-glow" aria-hidden="true"></div>
-  <header class="bg-[#FFFFFF30] z-20 relative">
+  <header class="fixed inset-x-0 top-0 z-50 bg-[#101010]/90 backdrop-blur">
   <nav class="flex justify-between items-center px-4 sm:px-5 min-h-16 font-bold relative">
     <a href="#" class="text-gray-100">My portfolio</a>
 
@@ -92,15 +108,11 @@
 </header>
     <!--hero section-->
     <section id="home">
-    <div class="relative z-10 flex min-h-[calc(100vh-4rem)] flex-col md:flex-row items-center justify-center gap-8 px-5 py-12 text-white">
-    <div class="relative shrink-0 rounded-2xl">
-    <img src="cropped.jpg" alt="Latika Popli" class="h-40 w-40 rounded-full object-cover sm:h-48 sm:w-48 md:h-56 md:w-56"/>
-    </div>
-    <div class="z-10 max-w-2xl text-center text-violet-50 md:text-left">
-        <h1 class="text-2xl font-bold sm:text-3xl">Hi, I'm <span class="text-purple-500">Latika</span> Popli</h1>
-        <p class="mt-3 text-sm font-mono">I create stellar web experiences with modern technologies. <span class="text-purple-500" id="typo">Specializing in front-end development</span>
-            ,<br/>I build interfaces that are both beautiful and functional.
-        </p>
+    <div class="relative z-10 flex min-h-screen flex-col items-center justify-center px-5 pt-20 pb-12 text-center text-white">
+    <div class="z-10 max-w-3xl text-violet-50">
+        <h1 class="text-3xl font-bold sm:text-5xl">Hi, I'm <span class="text-purple-500">Latika Popli</span></h1>
+        <p class="mt-5 text-base font-mono text-gray-300 sm:text-lg">I create stellar web experiences with modern technologies and build interfaces that are both beautiful and functional.</p>
+        <p class="mt-5 min-h-8 text-base font-mono text-purple-400 sm:text-lg" aria-live="off"><span id="typo">Specializing in front-end development</span></p>
         <div class="relative flex items-center justify-center">
         <a href="Latika-Popli-Resume.pdf" download="Latika-Popli-Resume.pdf" class="inline-block bg-purple-600 px-3 rounded-full text-sm p-1.5 mt-8 hover:bg-purple-800 h-auto">Download resume</a>
         </div>
@@ -175,43 +187,63 @@
         <p class="mb-6 mt-2 text-center text-sm text-gray-400">Here are some of my recent projects. Each project was carefully crafted with attention to detail, performance, and user experience.</p>
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <div class="min-w-0 overflow-hidden rounded-md border border-white/10 bg-[#0A0A0A] transition-transform hover:scale-[1.02] hover:border-white">
-            <img src="amazon.png" alt="Amazon clone project preview" class="h-40 w-full object-cover"/>
+            <div class="flex h-40 w-full items-center justify-center bg-gradient-to-br from-violet-950 via-slate-950 to-violet-700" role="img" aria-label="Driver Alert Pro project preview">
+              <i class="fa-solid fa-eye text-6xl text-violet-200" aria-hidden="true"></i>
+            </div>
             <div class="flex flex-wrap items-center gap-2 p-3 text-white">
-              <button class="rounded-full border-2 p-1 text-[10px] border-gray-600">HTML</button>
-              <button class="rounded-full border-2 p-1 text-[10px] border-gray-600">Tailwind CSS</button>
-              <button class="rounded-full border-2 p-1 text-[10px] border-gray-600">Javascript</button>
-              <button class="rounded-full border-2 p-1 text-[10px] border-gray-600">NodeJs</button>
+              <button class="rounded-full border-2 p-1 text-[10px] border-gray-600">Python</button>
+              <button class="rounded-full border-2 p-1 text-[10px] border-gray-600">OpenCV</button>
+              <button class="rounded-full border-2 p-1 text-[10px] border-gray-600">Computer Vision</button>
+              <button class="rounded-full border-2 p-1 text-[10px] border-gray-600">Real-time Alerts</button>
             </div>   
             <div class="p-3 mx-2 text-center">
-            <h1 class="font-bold">Amazon Clone</h1>
-            <p class="text-sm text-gray-400">Full featured E-commerce platform with user authentication and payment processing.</p>
+            <h1 class="font-bold">
+              <a href="https://github.com/Latika2005/Drive_Alert-Pro" target="_blank" rel="noopener noreferrer" class="hover:text-violet-400">Driver Alert Pro</a>
+            </h1>
+            <p class="text-sm text-gray-400">An intelligent vision-based system that monitors driver alertness and prevents drowsiness-related risks through real-time detection and alerts.</p>
           </div>  
           </div>
 
           <div class="min-w-0 overflow-hidden rounded-md border border-white/10 bg-[#0A0A0A] transition-transform hover:scale-[1.02] hover:border-white">
-            <img src="resume.jpeg" alt="Resume scanner project preview" class="h-40 w-full object-cover"/>
+            <img src="focus-plus.png" alt="FocusPlus Chrome extension preview" class="h-40 w-full object-contain bg-white"/>
             <div class="flex flex-wrap items-center gap-2 p-3 text-white">
-              <button class="rounded-full border-2 p-1 text-[10px] border-gray-600">React</button>
-              <button class="rounded-full border-2 p-1 text-[10px] border-gray-600">Tailwind CSS</button>
-              <button class="rounded-full border-2 p-1 text-[10px] border-gray-600">Python</button>
-              <button class="rounded-full border-2 p-1 text-[10px] border-gray-600">NodeJs</button>
+              <button class="rounded-full border-2 p-1 text-[10px] border-gray-600">Chrome Extension</button>
+              <button class="rounded-full border-2 p-1 text-[10px] border-gray-600">JavaScript</button>
+              <button class="rounded-full border-2 p-1 text-[10px] border-gray-600">HTML</button>
+              <button class="rounded-full border-2 p-1 text-[10px] border-gray-600">CSS</button>
+              <button class="rounded-full border-2 p-1 text-[10px] border-gray-600">Chrome APIs</button>
             </div>   
             <div class="p-2 text-center">
-            <h1 class="font-bold">Resume scanner</h1>
-            <p class="text-sm text-gray-400">AI-powered resume scanner extracting skills, experience, and ranking candidates using NLP and keyword-matching algorithms.</p>
+            <h1 class="font-bold">
+              <a href="https://github.com/Latika2005/Focus-Plus-Chrome-extension" target="_blank" rel="noopener noreferrer" class="hover:text-violet-400">FocusPlus</a>
+            </h1>
+            <p class="text-sm text-gray-400">A distraction-free focus Chrome extension that lets users block chosen websites for a set time, track tab-switch behavior, and receive clear productivity stats turning deep focus into measurable progress.</p>
           </div>  
           </div>
 
           <div class="min-w-0 overflow-hidden rounded-md border border-white/10 bg-[#0A0A0A] transition-transform hover:scale-[1.02] hover:border-white">
-            <img src="health.jpeg" alt="Mental health chatbot project preview" class="h-40 w-full object-cover"/>
+            <div class="grid h-40 w-full grid-cols-2 overflow-hidden bg-pink-100">
+              <a href="moonsafe-recordings.png" target="_blank" rel="noopener noreferrer" aria-label="Open MoonSafe audio recordings screenshot">
+                <img src="moonsafe-recordings.png" alt="MoonSafe audio recordings screen" class="h-full w-full object-cover transition-transform duration-500 hover:scale-110 focus:scale-110"/>
+              </a>
+              <a href="moonsafe-location.png" target="_blank" rel="noopener noreferrer" aria-label="Open MoonSafe location and emergency contacts screenshot">
+                <img src="moonsafe-location.png" alt="MoonSafe live location and emergency contacts screen" class="h-full w-full object-cover transition-transform duration-500 hover:scale-110 focus:scale-110"/>
+              </a>
+            </div>
             <div class="flex flex-wrap items-center gap-2 p-3 text-white">
-              <button class="rounded-full border-2 p-1 text-[10px] border-gray-600">Python</button>
-              <button class="rounded-full border-2 p-1 text-[10px] border-gray-600">ReactJS</button>
-              <button class="rounded-full border-2 p-1 text-[10px] border-gray-600">MongoDB</button>
+              <button class="rounded-full border-2 p-1 text-[10px] border-gray-600">React Native</button>
+              <button class="rounded-full border-2 p-1 text-[10px] border-gray-600">Expo</button>
+              <button class="rounded-full border-2 p-1 text-[10px] border-gray-600">TypeScript</button>
+              <button class="rounded-full border-2 p-1 text-[10px] border-gray-600">Node.js</button>
+              <button class="rounded-full border-2 p-1 text-[10px] border-gray-600">Express</button>
+              <button class="rounded-full border-2 p-1 text-[10px] border-gray-600">MongoDB / Firebase</button>
+              <button class="rounded-full border-2 p-1 text-[10px] border-gray-600">n8n</button>
             </div>   
             <div class="p-2 mx-2 text-center">
-            <h1 class="font-bold">Chatbot for mental health</h1>
-            <p class="text-sm text-gray-400">AI-powered mental health chatbot offering empathetic conversations, mood tracking, cognitive behavioral therapy techniques, and personalized self-care recommendations.</p>
+            <h1 class="font-bold">
+              <a href="https://github.com/Latika2005/Moon-Safe" target="_blank" rel="noopener noreferrer" class="hover:text-violet-400">MoonSafe</a>
+            </h1>
+            <p class="text-sm text-gray-400">A personal safety and emergency-response app with SOS alerts, live location sharing, emergency audio recording, trusted contacts, and access to therapist and NGO support.</p>
           </div>  
           </div>
           </div>
@@ -250,7 +282,8 @@
 
   <div class="z-50 w-full rounded-xl bg-neutral-900 p-6 shadow-lg md:max-w-lg">
     <h2 class="text-white text-xl font-semibold mb-4">Send a Message</h2>
-    <form action="80144a5647ab5e9928be6a7c31d9400b" method="POST" class="space-y-4" id="abc">
+    <form action="https://formsubmit.co/ajax/Latikapopli2005@gmail.com" method="POST" class="space-y-4" id="abc">
+      <input type="hidden" name="_subject" value="New message from your portfolio">
       <div>
         <label for="name" class="block text-gray-100 text-sm mb-1">Your Name</label>
         <input type="text" id="name" name="name" 
@@ -274,6 +307,7 @@
       </div>
       <button type="submit" class="w-full bg-purple-600 text-white font-medium py-2 rounded-full transition duration-300 flex items-center justify-center gap-2 hover:bg-violet-800">
         Send Message <i class="fa-regular fa-paper-plane" style="color: #f5f5f5;"></i></button>
+      <p id="form-status" class="text-center text-sm text-gray-300" role="status" aria-live="polite"></p>
     </form>
   </div>
   </div>

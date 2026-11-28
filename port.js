@@ -79,19 +79,41 @@ window.addEventListener("resize", () => {
   stars = [];
   createStars();
 });
-const special=[
-    "Specializing in front-end development",
-   "Specializing in back-end development",
-   "Specializing in Data Structures & algorithms"
-
+const special = [
+  "Specializing in front-end development",
+  "Specializing in back-end development",
+  "Specializing in Data Structures & algorithms"
 ];
-let index=0;
-const specialel= document.getElementById("typo");
-function change(){
-    index=(index+1)%special.length;
-    specialel.textContent=special[index];
+let phraseIndex = 0;
+let characterIndex = special[0].length;
+let deleting = true;
+const specialel = document.getElementById("typo");
+
+function typeNextCharacter() {
+  const phrase = special[phraseIndex];
+
+  if (deleting) {
+    characterIndex--;
+    specialel.textContent = phrase.slice(0, characterIndex);
+    if (characterIndex === 0) {
+      deleting = false;
+      phraseIndex = (phraseIndex + 1) % special.length;
+    }
+  } else {
+    characterIndex++;
+    specialel.textContent = phrase.slice(0, characterIndex);
+    if (characterIndex === phrase.length) {
+      deleting = true;
+      return setTimeout(typeNextCharacter, 1400);
+    }
+  }
+
+  setTimeout(typeNextCharacter, deleting ? 45 : 85);
 }
-setInterval(change,5000);
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  setTimeout(typeNextCharacter, 1600);
+}
 
 const cursorGlow = document.getElementById("cursor-glow");
 if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
@@ -121,4 +143,37 @@ mobileMenu.querySelectorAll("a").forEach((link) => {
     mobileMenu.classList.add("hidden");
     toggleBtn.setAttribute("aria-expanded", "false");
   });
+});
+
+const contactForm = document.getElementById("abc");
+const formStatus = document.getElementById("form-status");
+const submitButton = contactForm.querySelector('button[type="submit"]');
+
+contactForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  formStatus.textContent = "";
+  submitButton.disabled = true;
+
+  try {
+    const response = await fetch(contactForm.action, {
+      method: "POST",
+      body: new FormData(contactForm),
+      headers: { Accept: "application/json" }
+    });
+    const result = await response.json();
+
+    if (!response.ok || String(result.success).toLowerCase() !== "true") {
+      throw new Error(result.message || "The form service rejected the message.");
+    }
+
+    contactForm.reset();
+    formStatus.textContent = "Message sent!";
+    alert("Message sent!");
+  } catch (error) {
+    console.error("Contact form submission failed:", error);
+    formStatus.textContent = "Could not send your message. Please try again or email Latikapopli2005@gmail.com.";
+    alert("Could not send your message. Please try again.");
+  } finally {
+    submitButton.disabled = false;
+  }
 });
